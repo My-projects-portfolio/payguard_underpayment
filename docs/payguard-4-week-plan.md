@@ -367,4 +367,3 @@ If every command answers without an error, you're ready. Docker, Node and Ollama
 ## 13. How we work
 
 For each week: I explain the whole idea first. For each step: I explain the concept and the professional practice, give you the code and PowerShell commands, you run them in VS Code and paste back the output or errors, and you confirm before we move on. From Step 3 onwards each step ends with a pull request that passes CI before you merge it. I can also review or open pull requests on your GitHub repo once it's connected to this project, but nothing gets created until you say so.
-

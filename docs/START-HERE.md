@@ -1,8 +1,10 @@
 # Start a work session
 
 1. Open VS Code: Windows key, type "VS Code", press Enter.
-2. File > Open Recent > payguard (or File > Open Folder > C:\Users\<you>\projects\payguard).
+2. File > Open Recent > payguard (or File > Open Folder >
+C:\Users\e9405349\projects\payguard>
 3. Open the terminal: press Ctrl + ` (PowerShell opens inside the project).
+cd C:\Users\e9405349\projects\payguard>
 4. Sync and check:
    git status
    uv sync
