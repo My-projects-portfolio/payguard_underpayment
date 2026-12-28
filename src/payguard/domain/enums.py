@@ -27,3 +27,35 @@ class EvidenceType(StrEnum):
     MISSING = "missing"
     INTERPRETATION = "interpretation"
     HYPOTHESIS = "hypothesis"
+
+
+class UserRole(StrEnum):
+    USER = "user"
+    REVIEWER = "reviewer"
+    ADMIN = "admin"
+
+
+class RequestType(StrEnum):
+    CHECK = "check"
+    QUESTION = "question"
+
+
+class RequestStatus(StrEnum):
+    DRAFT = "draft"
+    RUNNING = "running"
+    NEEDS_REVIEW = "needs_review"
+    DONE = "done"
+    FAILED = "failed"
+
+
+class DocumentKind(StrEnum):
+    PAYSLIP = "payslip"
+    TIMESHEET = "timesheet"
+    CONTRACT = "contract"
+    OTHER = "other"
+
+
+class MessageRole(StrEnum):
+    USER = "user"
+    ASSISTANT = "assistant"
+    TOOL = "tool"

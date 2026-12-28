@@ -1,6 +1,6 @@
 # PayGuard Local Rebuild: Solution and 4-Week Plan
 
-_Version 2, updated 12 Dec 2026. Based on `payguard-architecture-updated-v02.pptx` (and v1). Repo: [My-projects-portfolio/payguard_underpayment](https://github.com/My-projects-portfolio/payguard_underpayment). We build it together one step at a time, and you confirm each step before we move to the next._
+_Version 3, updated 23 Dec 2026 (added MAESTRO security review, Week 4). Based on `payguard-architecture-updated-v02.pptx` (and v1). Repo: [My-projects-portfolio/payguard_underpayment](https://github.com/My-projects-portfolio/payguard_underpayment). We build it together one step at a time, and you confirm each step before we move to the next._
 
 **Progress:** Week 1, Step 1 (first commit and push) ✅ done · Step 2 (dev tools) in progress.
 
@@ -242,6 +242,7 @@ Hugging Face Spaces is not the default: recent forum reports say new free accoun
 | Database changes | Alembic migrations, checked in CI and run automatically on deploy | Schema management |
 | Monitoring | `/health`, structured JSON logs, audit log, uptime check (UptimeRobot), Langfuse traces, token cost dashboard, rollback by redeploying the last tag | CloudWatch, X-Ray, canary rollback |
 | Infrastructure as code (stretch) | `render.yaml` blueprint and `vercel.json` checked in | CDK |
+| Threat modelling | One-page **MAESTRO** review (Cloud Security Alliance, 7 layers for agentic AI) on Day 18, as a gate before the public deploy | Threat model, prompt-injection and isolation tests |
 
 ---
 
@@ -291,11 +292,38 @@ Week 1 covers Days 1–5 in 10 steps (about two a day). Weeks 2–4 are listed b
 |---|---|---|---|
 | 16 | FastAPI backend on the Layer 1 tables: auth (hashed passwords, JWT, roles), requests, uploads, run, SSE streaming, review, conversations, KB, audit, `/health`. | API design, async, streaming | Multi-stage Dockerfile, image to GHCR, Trivy scan |
 | 17 | Next.js UI: dashboard, live investigation view, result page, reviewer queue, chat with clickable citations, KB browser. | AI UX, showing evidence | Frontend CI (lint, type check, build), Vercel preview per PR |
-| 18 | Evaluation harness: golden cases, retrieval and citation accuracy, LLM-as-judge for answers and explanations, injection suite, tracing. | Evals as engineering discipline | Evals as a required CI gate; Langfuse in staging |
+| 18 | Evaluation harness: golden cases, retrieval and citation accuracy, LLM-as-judge for answers and explanations, injection suite, tracing. **MAESTRO security review** (`docs/security/maestro-review.md`, see section 11.1): one page, 7 layers, threats → existing controls → gaps fixed or accepted before going public. | Evals as engineering discipline; agentic AI threat modelling | Evals as a required CI gate; Langfuse in staging; **go/no-go: no open high-risk MAESTRO item before Day 19** |
 | 19 | Deploy: Neon + Render + Vercel with Groq; ingest the KB in production; public link. | Serving models cheaply | CD: merge → staging → approval → production; migrations on deploy; smoke test; rollback drill |
 | 20 | Polish: README, diagram, ADRs, demo GIF, publish skills, portfolio write-up. | Communicating your work | Uptime monitor, status badges, `v1.0.0` release |
 
 **Buffer rule:** if a step slips, we cut stretch goals first (GNN, admin page, second award, IaC blueprint), never tests, evals, citations or the pipeline.
+
+### 11.1 MAESTRO security review (Week 4, Day 18)
+
+**What it is.** MAESTRO is the Cloud Security Alliance's threat-modelling framework for agentic AI ([CSA article](https://cloudsecurityalliance.org/articles/agentic-ai-threat-modeling-framework-maestro)). It looks at an agent system in **7 layers** and asks, for each one, "what could go wrong here, and what stops it?" It is a **review checklist**, not a replacement for our own 7 build layers (data → tools → LLM functions → agents → orchestrator → API → frontend).
+
+**Why before Day 19.** Once PayGuard has a public link, anyone can send it documents and prompts. The review is the last gate: no open high-risk item may remain when we deploy.
+
+**Deliverable.** `docs/security/maestro-review.md`: one page, a table with one row per layer.
+
+| MAESTRO layer | In PayGuard | Example threats | Controls we already build (point to them) |
+|---|---|---|---|
+| 1. Foundation models | LLMs via LiteLLM (Ollama locally, Groq/Gemini online) | prompt injection, jailbreak, hallucinated rates | money never from an LLM (pay engine, Step 8); injection guards + test suite (Day 15, Day 18); structured outputs validated by Pydantic (Step 4) |
+| 2. Data operations | knowledge base, uploads, synthetic data, Layer 1 database | poisoned or tampered documents, PII leakage | KB provenance: source URL, version, **sha256** (Step 6); document hashes (Step 5); pseudonymisation before any LLM (Step 9); `.env` secrets never committed |
+| 3. Agent frameworks | LangGraph orchestrator, 4 agents, MCP tools | tool misuse, runaway loops, agent goal hijack | per-agent tool allow-list (Day 9); loop limits and budgets (Days 6, 11); Critic & Verifier (Day 13); citation required for interpretations (Step 4) |
+| 4. Deployment and infrastructure | Render, Vercel, Neon, GitHub Actions | leaked keys, vulnerable dependencies or images | gitleaks, Dependabot, CodeQL, pip-audit, Trivy (Steps 3, 9, Day 16); environments with approval on production (Day 19) |
+| 5. Evaluation and observability | Langfuse/Phoenix traces, eval harness, audit log | silent quality drift, unlogged actions | evals as a CI gate (Day 18); `audit_log` for every agent step (Step 5, Day 11); structured logs and trace IDs (Day 13) |
+| 6. Security and compliance (cross-cutting) | auth, roles, privacy | account takeover, unauthorised access to another user's case | hashed passwords + JWT + roles (Day 16); UUIDs instead of guessable IDs (Step 5); rate limiting; human review for low confidence (Day 14) |
+| 7. Agent ecosystem | users, reviewers, external FWC API, MCP servers | spoofed tool server, abuse via the public link, over-trust in results | MCP servers run inside our stack; FWC data cached with source; confidence + citations shown in the UI; reviewer queue |
+
+**How to run the review (about 2 hours):**
+1. For each layer, list 2–3 realistic threats for **our** system (not generic ones).
+2. Next to each threat, link the control that already exists (file, test or CI job).
+3. Mark each threat **covered**, **gap: fix now** or **gap: accept** (with the reason).
+4. Fix every *fix now* item before Day 19, and record accepted risks as an ADR.
+5. Add a line to the README: "Security: threat-modelled with MAESTRO, see `docs/security/maestro-review.md`".
+
+**Why it's good for your portfolio:** it shows you can secure an agentic system, not just build one. That's a skill employers specifically look for in AI engineers.
 
 ---
 

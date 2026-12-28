@@ -12,3 +12,4 @@ wheels/
 .coverage.*
 htmlcov/
 .env
+*.db
