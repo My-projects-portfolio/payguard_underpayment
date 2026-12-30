@@ -1,0 +1,142 @@
+[
+  {
+    "case_id": "CASE-001",
+    "mistake": "unpaid_overtime",
+    "should_be_paid": "1123.78",
+    "was_paid": "1081.10",
+    "owed": "42.68"
+  },
+  {
+    "case_id": "CASE-002",
+    "mistake": "missing_penalty",
+    "should_be_paid": "417.14",
+    "was_paid": "389.34",
+    "owed": "27.80"
+  },
+  {
+    "case_id": "CASE-003",
+    "mistake": "no_casual_loading",
+    "should_be_paid": "312.84",
+    "was_paid": "250.29",
+    "owed": "62.55"
+  },
+  {
+    "case_id": "CASE-004",
+    "mistake": "missing_penalty",
+    "should_be_paid": "455.22",
+    "was_paid": "398.30",
+    "owed": "56.92"
+  },
+  {
+    "case_id": "CASE-005",
+    "mistake": "wrong_level",
+    "should_be_paid": "611.68",
+    "was_paid": "597.92",
+    "owed": "13.76"
+  },
+  {
+    "case_id": "CASE-006",
+    "mistake": "no_casual_loading",
+    "should_be_paid": "320.04",
+    "was_paid": "256.05",
+    "owed": "63.99"
+  },
+  {
+    "case_id": "CASE-007",
+    "mistake": "no_casual_loading",
+    "should_be_paid": "355.60",
+    "was_paid": "284.50",
+    "owed": "71.10"
+  },
+  {
+    "case_id": "CASE-008",
+    "mistake": "unpaid_overtime",
+    "should_be_paid": "1123.78",
+    "was_paid": "1081.10",
+    "owed": "42.68"
+  },
+  {
+    "case_id": "CASE-009",
+    "mistake": "missing_penalty",
+    "should_be_paid": "486.66",
+    "was_paid": "444.96",
+    "owed": "41.70"
+  },
+  {
+    "case_id": "CASE-010",
+    "mistake": "no_casual_loading",
+    "should_be_paid": "347.60",
+    "was_paid": "278.10",
+    "owed": "69.50"
+  },
+  {
+    "case_id": "CASE-011",
+    "mistake": "unpaid_overtime",
+    "should_be_paid": "1098.50",
+    "was_paid": "1056.78",
+    "owed": "41.72"
+  },
+  {
+    "case_id": "CASE-012",
+    "mistake": "wrong_level",
+    "should_be_paid": "490.75",
+    "was_paid": "479.71",
+    "owed": "11.04"
+  },
+  {
+    "case_id": "CASE-013",
+    "mistake": "none",
+    "should_be_paid": "577.04",
+    "was_paid": "577.04",
+    "owed": "0.00"
+  },
+  {
+    "case_id": "CASE-014",
+    "mistake": "wrong_level",
+    "should_be_paid": "540.56",
+    "was_paid": "528.40",
+    "owed": "12.16"
+  },
+  {
+    "case_id": "CASE-015",
+    "mistake": "none",
+    "should_be_paid": "632.68",
+    "was_paid": "632.68",
+    "owed": "0.00"
+  },
+  {
+    "case_id": "CASE-016",
+    "mistake": "unpaid_overtime",
+    "should_be_paid": "1166.46",
+    "was_paid": "1081.10",
+    "owed": "85.36"
+  },
+  {
+    "case_id": "CASE-017",
+    "mistake": "missing_penalty",
+    "should_be_paid": "540.58",
+    "was_paid": "455.20",
+    "owed": "85.38"
+  },
+  {
+    "case_id": "CASE-018",
+    "mistake": "wrong_level",
+    "should_be_paid": "469.41",
+    "was_paid": "458.85",
+    "owed": "10.56"
+  },
+  {
+    "case_id": "CASE-019",
+    "mistake": "none",
+    "should_be_paid": "526.32",
+    "was_paid": "526.32",
+    "owed": "0.00"
+  },
+  {
+    "case_id": "CASE-020",
+    "mistake": "none",
+    "should_be_paid": "486.66",
+    "was_paid": "486.66",
+    "owed": "0.00"
+  }
+]

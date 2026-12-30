@@ -6,10 +6,11 @@
 ## 📍 Where we are now
 
 - **Week:** 1 (foundations, data layer, knowledge base, deterministic core)
-- **Current step:** Step 6: Knowledge base registration (General Retail Award) + FWC pay rates client
-- **Next action:** once the Step 5 pull request is merged, update `main` and create a new branch for Step 6
-- **Tests:** 22 passing (13 domain, 8 database, 1 smoke)
-- **Last updated:** 2026-12-28
+- **Current step:** Step 7: Synthetic payroll data with planted underpayments
+- **Next action:** start Step 7 on a new branch from `main`
+- **`main` is at:** `662fd81` (Step 6, PR #4)
+- **Tests:** 33 passing (13 domain, 8 database, 6 knowledge base, 5 FWC client, 1 smoke)
+- **Last updated:** 2026-12-30
 
 ## ✅ Completed steps
 
@@ -20,7 +21,8 @@
 | 2 | Dev tools: Ruff (lint + format), strict mypy, pytest + coverage, pre-commit (9 hooks), first smoke test; `.gitignore` fixed; Git identity set and history re-authored | The machine checks every commit, not your memory | 2026-12-14 | All hooks Passed; included in `ad04b08` |
 | 3 | GitHub Actions CI (job 1: lint, types, tests; job 2: gitleaks secret scan), PR template, CODEOWNERS, `protect-main` ruleset, squash-merge only, auto-delete branches | Every change is tested on a clean Linux machine and nothing reaches `main` without passing | 2026-12-14 | PR #1 merged with 2 green checks → `ad04b08` |
 | 4 | Payroll domain models in `src/payguard/domain/` (types, enums, base, payroll, award, evidence), 13 tests, ADR 0001 (Decimal + Pydantic) | Every layer above shares one validated language; bad data and ungrounded claims are rejected at creation | 2026-12-22 | Step 4 PR merged with green CI; 14 tests passing |
-| 5 | Layer 1 database: 7 tables (SQLAlchemy), Alembic migrations, `session.py`, `repository.py` with an audit log, `scripts/demo_mia.py`, 8 tests, ADR 0002, `docs/data-model.md` | PayGuard can remember users, checks and documents, and the database itself refuses bad data | 2026-12-28 | 22 tests passing; pull request from `feat/layer1-database` |
+| 5 | Layer 1 database: 7 tables (SQLAlchemy), Alembic migrations, `session.py`, `repository.py` with an audit log, `scripts/demo_mia.py`, 8 tests, ADR 0002, `docs/data-model.md` | PayGuard can remember users, checks and documents, and the database itself refuses bad data | 2026-12-28 | PR #3 merged with 2 green checks → `6f06d69`; 22 tests passing |
+| 6 | Knowledge base tables, award MA000004 registered with its sha256, FWC API client with pages, retries and a 24-hour cache, 11 tests | Every result can use an official rate and name the exact award version | 2026-12-30 | PR #4 merged → `662fd81`; 33 tests passing |
 
 ## 🗺️ Week 1 roadmap
 
@@ -31,8 +33,8 @@
 | 3 | CI pipeline, first PR, branch protection | ✅ Done |
 | 4 | Payroll domain models (Pydantic) + first ADR | ✅ Done |
 | 5 | Layer 1 database: users, profiles, requests, documents, conversations, messages, audit log | ✅ Done |
-| 6 | Knowledge base registration (General Retail Award) + FWC pay rates client | 🔄 Next |
-| 7 | Synthetic payroll data with planted underpayments | ⏳ |
+| 6 | Knowledge base registration (General Retail Award) + FWC pay rates client | ✅ Done |
+| 7 | Synthetic payroll data with planted underpayments | 🔄 Next |
 | 8 | Pay engine with golden tests | ⏳ |
 | 9 | Pseudonymiser | ⏳ |
 | 10 | Week review and `v0.1.0` release | ⏳ |
@@ -56,6 +58,10 @@ payguard_underpayment/
 ├─ src/payguard/domain/         # Step 4: types, enums, base, payroll, award, evidence (+ __init__)
 ├─ src/payguard/config.py       # Step 5: settings, including the database address
 ├─ src/payguard/db/             # Step 5: base, models (7 tables), session, repository
+├─ src/payguard/kb/             # Step 6: registers official documents
+├─ src/payguard/fwc/            # Step 6: FWC API client
+├─ data/kb/                     # Step 6: manifest.yaml (the PDF stays on your laptop)
+├─ scripts/register_kb.py, fetch_rates.py  # Step 6: start buttons
 ├─ migrations/, alembic.ini     # Step 5: scripts that build and change the tables
 ├─ scripts/demo_mia.py          # Step 5: saves Mia and reads her back
 ├─ docs/adr/                    # decisions: 0001 Decimal + Pydantic, 0002 SQLite then Postgres
@@ -73,7 +79,7 @@ payguard_underpayment/
 └─ .venv/                       # local virtual environment (ignored, never committed)
 ```
 
-**Coming next:** `src/payguard/kb/` + `data/kb/` + `src/payguard/tools/fwc_rates/` (Step 6), `data/synthetic/` (Step 7), `src/payguard/tools/pay_engine/` (Step 8), `src/payguard/tools/pseudonymise/` (Step 9).
+**Coming next:** `data/synthetic/` (Step 7), `src/payguard/tools/pay_engine/` (Step 8), `src/payguard/tools/pseudonymise/` (Step 9).
 
 ## 🔁 How our CI/CD works
 
@@ -120,6 +126,9 @@ payguard_underpayment/
 - Changing `models.py` doesn't change the database. Create a migration, read it, then run `alembic upgrade head`.
 - `payguard.db` is only on your laptop and stays out of Git. Run commands from the `payguard` folder, or SQLite makes a new empty file elsewhere.
 - Check that a document was really committed: ADR 0001 was written up in Step 4 but wasn't in `main`, so it was added in Step 5.
+- Code goes in `src\payguard\kb`; documents go in `data\kb`.
+- Read a Python error from the last line: it names the problem, the file and the line.
+- Before Step 8: read clause 17 (changed 1 Dec 2026) and confirm the FWC employee types.
 
 ## ▶️ Workflow for every change (from Step 3 on)
 

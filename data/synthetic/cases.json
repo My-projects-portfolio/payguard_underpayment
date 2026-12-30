@@ -1,0 +1,1030 @@
+[
+  {
+    "case_id": "CASE-001",
+    "employee": {
+      "employee_id": "EMP-001",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "full_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-001",
+        "start": "2026-10-19T07:30:00",
+        "end": "2026-10-19T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-001",
+        "start": "2026-10-20T07:30:00",
+        "end": "2026-10-20T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-001",
+        "start": "2026-10-21T07:30:00",
+        "end": "2026-10-21T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-001",
+        "start": "2026-10-22T07:30:00",
+        "end": "2026-10-22T16:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-001",
+        "start": "2026-10-23T07:30:00",
+        "end": "2026-10-23T15:36:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-001",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "38",
+          "rate": "28.45",
+          "amount": "1081.10"
+        }
+      ],
+      "gross": "1081.10"
+    }
+  },
+  {
+    "case_id": "CASE-002",
+    "employee": {
+      "employee_id": "EMP-002",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-002",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-002",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-002",
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T14:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-002",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "27.81",
+          "amount": "278.10"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "4",
+          "rate": "27.81",
+          "amount": "111.24"
+        }
+      ],
+      "gross": "389.34"
+    }
+  },
+  {
+    "case_id": "CASE-003",
+    "employee": {
+      "employee_id": "EMP-003",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-003",
+        "start": "2026-11-09T07:30:00",
+        "end": "2026-11-09T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-003",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T13:00:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-003",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "9",
+          "rate": "27.81",
+          "amount": "250.29"
+        }
+      ],
+      "gross": "250.29"
+    }
+  },
+  {
+    "case_id": "CASE-004",
+    "employee": {
+      "employee_id": "EMP-004",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-004",
+        "start": "2026-11-09T07:30:00",
+        "end": "2026-11-09T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-004",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-004",
+        "start": "2026-11-15T10:00:00",
+        "end": "2026-11-15T14:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-004",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "28.45",
+          "amount": "284.50"
+        },
+        {
+          "description": "Sunday",
+          "category": "penalty",
+          "hours": "4",
+          "rate": "28.45",
+          "amount": "113.80"
+        }
+      ],
+      "gross": "398.30"
+    }
+  },
+  {
+    "case_id": "CASE-005",
+    "employee": {
+      "employee_id": "EMP-005",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-005",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-005",
+        "start": "2026-11-13T07:30:00",
+        "end": "2026-11-13T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-005",
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-005",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "34.76",
+          "amount": "347.60"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "41.72",
+          "amount": "250.32"
+        }
+      ],
+      "gross": "597.92"
+    }
+  },
+  {
+    "case_id": "CASE-006",
+    "employee": {
+      "employee_id": "EMP-006",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-006",
+        "start": "2026-10-19T07:30:00",
+        "end": "2026-10-19T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-006",
+        "start": "2026-10-20T07:30:00",
+        "end": "2026-10-20T13:00:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-006",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "9",
+          "rate": "28.45",
+          "amount": "256.05"
+        }
+      ],
+      "gross": "256.05"
+    }
+  },
+  {
+    "case_id": "CASE-007",
+    "employee": {
+      "employee_id": "EMP-007",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-007",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-007",
+        "start": "2026-11-11T07:30:00",
+        "end": "2026-11-11T13:00:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-007",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "28.45",
+          "amount": "284.50"
+        }
+      ],
+      "gross": "284.50"
+    }
+  },
+  {
+    "case_id": "CASE-008",
+    "employee": {
+      "employee_id": "EMP-008",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "full_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-008",
+        "start": "2026-10-19T07:30:00",
+        "end": "2026-10-19T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-008",
+        "start": "2026-10-20T07:30:00",
+        "end": "2026-10-20T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-008",
+        "start": "2026-10-21T07:30:00",
+        "end": "2026-10-21T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-008",
+        "start": "2026-10-22T07:30:00",
+        "end": "2026-10-22T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-008",
+        "start": "2026-10-23T07:30:00",
+        "end": "2026-10-23T16:36:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-008",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "38",
+          "rate": "28.45",
+          "amount": "1081.10"
+        }
+      ],
+      "gross": "1081.10"
+    }
+  },
+  {
+    "case_id": "CASE-009",
+    "employee": {
+      "employee_id": "EMP-009",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-009",
+        "start": "2026-10-20T07:30:00",
+        "end": "2026-10-20T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-009",
+        "start": "2026-10-22T07:30:00",
+        "end": "2026-10-22T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-009",
+        "start": "2026-10-24T10:00:00",
+        "end": "2026-10-24T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-009",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "27.81",
+          "amount": "278.10"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "27.81",
+          "amount": "166.86"
+        }
+      ],
+      "gross": "444.96"
+    }
+  },
+  {
+    "case_id": "CASE-010",
+    "employee": {
+      "employee_id": "EMP-010",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-010",
+        "start": "2026-11-09T07:30:00",
+        "end": "2026-11-09T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-010",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T13:00:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-010",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "27.81",
+          "amount": "278.10"
+        }
+      ],
+      "gross": "278.10"
+    }
+  },
+  {
+    "case_id": "CASE-011",
+    "employee": {
+      "employee_id": "EMP-011",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "full_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-011",
+        "start": "2026-11-09T07:30:00",
+        "end": "2026-11-09T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-011",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-011",
+        "start": "2026-11-11T07:30:00",
+        "end": "2026-11-11T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-011",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-011",
+        "start": "2026-11-13T07:30:00",
+        "end": "2026-11-13T16:36:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-011",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "38",
+          "rate": "27.81",
+          "amount": "1056.78"
+        }
+      ],
+      "gross": "1056.78"
+    }
+  },
+  {
+    "case_id": "CASE-012",
+    "employee": {
+      "employee_id": "EMP-012",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-012",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-012",
+        "start": "2026-11-13T07:30:00",
+        "end": "2026-11-13T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-012",
+        "start": "2026-11-14T10:00:00",
+        "end": "2026-11-14T15:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-012",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "11",
+          "rate": "27.81",
+          "amount": "305.91"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "5",
+          "rate": "34.76",
+          "amount": "173.80"
+        }
+      ],
+      "gross": "479.71"
+    }
+  },
+  {
+    "case_id": "CASE-013",
+    "employee": {
+      "employee_id": "EMP-013",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-013",
+        "start": "2026-10-22T07:30:00",
+        "end": "2026-10-22T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-013",
+        "start": "2026-10-23T07:30:00",
+        "end": "2026-10-23T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-013",
+        "start": "2026-10-25T10:00:00",
+        "end": "2026-10-25T14:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-013",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "11",
+          "rate": "34.76",
+          "amount": "382.36"
+        },
+        {
+          "description": "Sunday",
+          "category": "penalty",
+          "hours": "4",
+          "rate": "48.67",
+          "amount": "194.68"
+        }
+      ],
+      "gross": "577.04"
+    }
+  },
+  {
+    "case_id": "CASE-014",
+    "employee": {
+      "employee_id": "EMP-014",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-014",
+        "start": "2026-10-19T07:30:00",
+        "end": "2026-10-19T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-014",
+        "start": "2026-10-23T07:30:00",
+        "end": "2026-10-23T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-014",
+        "start": "2026-10-24T10:00:00",
+        "end": "2026-10-24T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-014",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "8",
+          "rate": "34.76",
+          "amount": "278.08"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "41.72",
+          "amount": "250.32"
+        }
+      ],
+      "gross": "528.40"
+    }
+  },
+  {
+    "case_id": "CASE-015",
+    "employee": {
+      "employee_id": "EMP-015",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-015",
+        "start": "2026-11-19T07:30:00",
+        "end": "2026-11-19T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-015",
+        "start": "2026-11-20T07:30:00",
+        "end": "2026-11-20T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-015",
+        "start": "2026-11-21T10:00:00",
+        "end": "2026-11-21T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-015",
+      "period_start": "2026-11-16",
+      "period_end": "2026-11-22",
+      "pay_date": "2026-11-25",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "11",
+          "rate": "34.76",
+          "amount": "382.36"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "41.72",
+          "amount": "250.32"
+        }
+      ],
+      "gross": "632.68"
+    }
+  },
+  {
+    "case_id": "CASE-016",
+    "employee": {
+      "employee_id": "EMP-016",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "full_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-016",
+        "start": "2026-10-12T07:30:00",
+        "end": "2026-10-12T17:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-016",
+        "start": "2026-10-13T07:30:00",
+        "end": "2026-10-13T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-016",
+        "start": "2026-10-14T07:30:00",
+        "end": "2026-10-14T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-016",
+        "start": "2026-10-15T07:30:00",
+        "end": "2026-10-15T15:36:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-016",
+        "start": "2026-10-16T07:30:00",
+        "end": "2026-10-16T15:36:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-016",
+      "period_start": "2026-10-12",
+      "period_end": "2026-10-18",
+      "pay_date": "2026-10-21",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "38",
+          "rate": "28.45",
+          "amount": "1081.10"
+        }
+      ],
+      "gross": "1081.10"
+    }
+  },
+  {
+    "case_id": "CASE-017",
+    "employee": {
+      "employee_id": "EMP-017",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-017",
+        "start": "2026-11-10T07:30:00",
+        "end": "2026-11-10T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-017",
+        "start": "2026-11-12T07:30:00",
+        "end": "2026-11-12T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-017",
+        "start": "2026-11-15T10:00:00",
+        "end": "2026-11-15T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-017",
+      "period_start": "2026-11-09",
+      "period_end": "2026-11-15",
+      "pay_date": "2026-11-18",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "28.45",
+          "amount": "284.50"
+        },
+        {
+          "description": "Sunday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "28.45",
+          "amount": "170.70"
+        }
+      ],
+      "gross": "455.20"
+    }
+  },
+  {
+    "case_id": "CASE-018",
+    "employee": {
+      "employee_id": "EMP-018",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-018",
+        "start": "2026-10-20T07:30:00",
+        "end": "2026-10-20T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-018",
+        "start": "2026-10-21T07:30:00",
+        "end": "2026-10-21T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-018",
+        "start": "2026-10-24T10:00:00",
+        "end": "2026-10-24T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-018",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "9",
+          "rate": "27.81",
+          "amount": "250.29"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "34.76",
+          "amount": "208.56"
+        }
+      ],
+      "gross": "458.85"
+    }
+  },
+  {
+    "case_id": "CASE-019",
+    "employee": {
+      "employee_id": "EMP-019",
+      "award_code": "MA000004",
+      "classification_level": 2,
+      "employment_type": "casual",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-019",
+        "start": "2026-10-12T07:30:00",
+        "end": "2026-10-12T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-019",
+        "start": "2026-10-16T07:30:00",
+        "end": "2026-10-16T13:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-019",
+        "start": "2026-10-17T10:00:00",
+        "end": "2026-10-17T14:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-019",
+      "period_start": "2026-10-12",
+      "period_end": "2026-10-18",
+      "pay_date": "2026-10-21",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "35.56",
+          "amount": "355.60"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "4",
+          "rate": "42.68",
+          "amount": "170.72"
+        }
+      ],
+      "gross": "526.32"
+    }
+  },
+  {
+    "case_id": "CASE-020",
+    "employee": {
+      "employee_id": "EMP-020",
+      "award_code": "MA000004",
+      "classification_level": 1,
+      "employment_type": "part_time",
+      "start_date": "2025-02-03"
+    },
+    "shifts": [
+      {
+        "employee_id": "EMP-020",
+        "start": "2026-10-19T07:30:00",
+        "end": "2026-10-19T14:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-020",
+        "start": "2026-10-22T07:30:00",
+        "end": "2026-10-22T12:00:00",
+        "unpaid_break_minutes": 30
+      },
+      {
+        "employee_id": "EMP-020",
+        "start": "2026-10-24T10:00:00",
+        "end": "2026-10-24T16:30:00",
+        "unpaid_break_minutes": 30
+      }
+    ],
+    "payslip": {
+      "employee_id": "EMP-020",
+      "period_start": "2026-10-19",
+      "period_end": "2026-10-25",
+      "pay_date": "2026-10-28",
+      "lines": [
+        {
+          "description": "Ordinary hours",
+          "category": "ordinary",
+          "hours": "10",
+          "rate": "27.81",
+          "amount": "278.10"
+        },
+        {
+          "description": "Saturday",
+          "category": "penalty",
+          "hours": "6",
+          "rate": "34.76",
+          "amount": "208.56"
+        }
+      ],
+      "gross": "486.66"
+    }
+  }
+]
