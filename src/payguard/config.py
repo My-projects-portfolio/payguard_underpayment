@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -11,6 +12,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_prefix="PAYGUARD_", extra="ignore")
 
     database_url: str = "sqlite:///./payguard.db"
+    fwc_api_key: SecretStr = SecretStr("")  # SecretStr prints as ******
 
 
 @lru_cache
