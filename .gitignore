@@ -13,3 +13,6 @@ wheels/
 htmlcov/
 .env
 *.db
+data/kb/*.pdf
+docs/*.pdf
+data/cache/

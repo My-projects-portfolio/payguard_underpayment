@@ -2,12 +2,13 @@
 
 import hashlib
 import uuid
+from datetime import date
 from typing import Any
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from payguard.db.models import AuditLog, CheckRequest, Document, User
+from payguard.db.models import AuditLog, CheckRequest, Document, KbDocument, User
 from payguard.domain.enums import DocumentKind, RequestType
 
 
@@ -105,3 +106,40 @@ def list_requests(session: Session, user_id: uuid.UUID) -> list[CheckRequest]:
         .order_by(CheckRequest.created_at.desc())
     )
     return list(session.scalars(query))
+
+
+def get_or_create_kb_document(
+    session: Session,
+    *,
+    title: str,
+    award_code: str,
+    source_url: str,
+    version: str,
+    effective_from: date,
+    sha256: str,
+    file_path: str,
+) -> tuple[KbDocument, bool]:
+    """Save an official document once. Returns it, and True if it was new."""
+    existing = session.scalar(select(KbDocument).where(KbDocument.sha256 == sha256))
+    if existing is not None:
+        return existing, False
+    document = KbDocument(
+        title=title,
+        award_code=award_code,
+        source_url=source_url,
+        version=version,
+        effective_from=effective_from,
+        sha256=sha256,
+        file_path=file_path,
+    )
+    session.add(document)
+    session.flush()
+    log_action(
+        session,
+        actor="system",
+        action="kb_document.registered",
+        entity_type="kb_document",
+        entity_id=document.id,
+        details={"award_code": award_code, "version": version},
+    )
+    return document, True

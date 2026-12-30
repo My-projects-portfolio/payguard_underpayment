@@ -2,7 +2,7 @@
 
 import enum
 import uuid
-from datetime import datetime
+from datetime import date, datetime
 from typing import Any
 
 from sqlalchemy import JSON, DateTime, ForeignKey, String, Text
@@ -149,3 +149,36 @@ class AuditLog(IdMixin, TimestampMixin, Base):
     entity_type: Mapped[str] = mapped_column(String(50))  # e.g. "request"
     entity_id: Mapped[str | None] = mapped_column(String(64))
     details: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+
+class KbDocument(IdMixin, TimestampMixin, Base):
+    """One exact version of an official source, such as the retail award PDF."""
+
+    __tablename__ = "kb_documents"
+
+    title: Mapped[str] = mapped_column(String(300))
+    award_code: Mapped[str] = mapped_column(String(8), index=True)
+    source_url: Mapped[str] = mapped_column(String(500))
+    version: Mapped[str] = mapped_column(String(50))
+    effective_from: Mapped[date]
+    sha256: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    file_path: Mapped[str] = mapped_column(String(500))
+
+    chunks: Mapped[list["KbChunk"]] = relationship(
+        back_populates="document", cascade="all, delete-orphan"
+    )
+
+
+class KbChunk(IdMixin, TimestampMixin, Base):
+    """One searchable piece of a source, with the clause and page a citation needs."""
+
+    __tablename__ = "kb_chunks"
+
+    kb_document_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("kb_documents.id", ondelete="CASCADE"), index=True
+    )
+    clause_ref: Mapped[str | None] = mapped_column(String(50))  # e.g. "cl. 17.2"
+    page: Mapped[int]
+    text: Mapped[str] = mapped_column(Text)
+
+    document: Mapped[KbDocument] = relationship(back_populates="chunks")
